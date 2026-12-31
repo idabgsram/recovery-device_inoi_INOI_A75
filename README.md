@@ -35,17 +35,15 @@ Works:
 - [X] Vibrator
 - [ ] DT2W
 
+## Kernel
+
+This branch is for the TGZX 6.18 kernel. The kernel modules, the TEE files and the init scripts come
+from [`device/tgzx/mt6789-common`](https://github.com/idabgsram/recovery-device_tgzx_mt6789-common/tree/twrp-12.1-6.18),
+which `. build/envsetup.sh` clones when it is missing. For the stock kernel use the `twrp-12.1` branch.
+
 ## Building
-### TWRP, PBRP
-_Lunch_ command :
 
 ```
+. build/envsetup.sh
 lunch twrp_INOI_A75-eng && mka vendorbootimage
-```
-
-### SHRP, OrangeFox
-_Lunch_ command :
-
-```
-lunch twrp_INOI_A75-eng && mka adbd vendorbootimage
 ```

@@ -1,49 +1,10 @@
-#
-#	This file is part of the OrangeFox Recovery Project
-# 	Copyright (C) 2024-2025 The OrangeFox Recovery Project
-#
-#	OrangeFox is free software: you can redistribute it and/or modify
-#	it under the terms of the GNU General Public License as published by
-#	the Free Software Foundation, either version 3 of the License, or
-#	any later version.
-#
-#	OrangeFox is distributed in the hope that it will be useful,
-#	but WITHOUT ANY WARRANTY; without even the implied warranty of
-#	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-#	GNU General Public License for more details.
-#
-# 	This software is released under GPL version 3 or any later version.
-#	See <http://www.gnu.org/licenses/>.
-#
-# 	Please maintain this if you use this script or any part of it
-#
+# Loaded by ". build/envsetup.sh"
 
-#set -o xtrace
-FDEVICE="INOI_A75"
-
-fetch_mt6789_common_repo() {
-	local URL=https://github.com/idabgsram/recovery-device_alldocube_mt6789-common.git
-	local common=device/alldocube/mt6789-common
-	if [ ! -d $common ]; then
-		echo "Cloning $URL ... to $common"
-		git clone $URL -b twrp-12.1 $common
-	else
-		echo "Device common repository: \"$common\" found ..."
-	fi
-}
-
-# Clone to fix build on minimal manifest
-git clone https://android.googlesource.com/platform/external/gflags/ -b android-12.1.0_r4 external/gflags
-
-# mt6789-common
-fetch_mt6789_common_repo
-
-# ccache
-export USE_CCACHE=1
-export CCACHE_EXEC=/usr/bin/ccache
-export CCACHE_MAXSIZE="10G"
-export CCACHE_DIR=".ccache"
-
-if [ ! -d ${CCACHE_DIR} ]; then
-	mkdir $CCACHE_DIR
+if [ ! -d device/tgzx/mt6789-common ]; then
+	git clone https://github.com/idabgsram/recovery-device_tgzx_mt6789-common.git -b twrp-12.1-6.18 device/tgzx/mt6789-common
+	# envsetup listed the vendorsetup.sh files before this clone, so the one in there is not loaded
+	bash device/tgzx/mt6789-common/patches/apply.sh
 fi
+
+# Missing from the minimal manifest
+[ -d external/gflags ] || git clone https://android.googlesource.com/platform/external/gflags/ -b android-12.1.0_r4 external/gflags
